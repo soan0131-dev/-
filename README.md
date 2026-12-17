@@ -125,7 +125,12 @@ npm run build      # 프로덕션 빌드
   (추후 SMTP 연동 등으로 확장 가능한 구조입니다).
 - 반려된 케이스는 HR/관리자가 "반려 항목 재오픈"으로 보완 후 재진행합니다.
 - `prisma` CLI의 개발 의존성인 `deepmerge-ts`에 알려졌던 취약점(GHSA-ggr8-5vv4-36mx, 스택
-  소진 DoS)은 Prisma 7.10.1로 업데이트하며 해결되었습니다. 현재는 ESLint(`eslint-config-next`
-  경유 `fast-glob`/`micromatch`/`braces` 등)와 Tailwind 빌드 도구 체인에 high 등급 취약점이
-  일부 남아있으나, 모두 린트/빌드 시점에만 쓰이는 devDependency이며 런타임(서버/브라우저)
-  번들에는 포함되지 않습니다. 업스트림 패키지의 후속 릴리스로 해결되면 반영하세요.
+  소진 DoS)은 Prisma 7.10.1로 업데이트하며 해결되었습니다. Next.js는 16.5.3으로 업데이트해
+  해당 버전에서 발견된 보안 권고(Next.js CLI가 실행 시 자체적으로 알려주는 항목)를 반영했고,
+  `package.json`의 `overrides`로 `cross-spawn`(Windows 명령 삽입, critical),
+  `effect`(ReDoS), `source-map-js`(이벤트루프 DoS) 등 전이 의존성의 알려진 취약점도 패치
+  버전으로 고정했습니다. 현재는 ESLint(`eslint-config-next` 경유 `fast-glob`/`micromatch`/
+  `braces`/`brace-expansion`)와 `js-yaml`, `fast-uri` 등 일부 개발 도구 체인에 high 등급
+  취약점이 남아있으나, 수정 버전이 호환성이 깨지는 메이저 업그레이드를 요구해 보류 중이며,
+  모두 린트/빌드 시점에만 쓰이는 devDependency이고 런타임(서버/브라우저) 번들에는 포함되지
+  않습니다. 업스트림 패키지가 같은 메이저 내에서 패치를 내면 반영하세요.
